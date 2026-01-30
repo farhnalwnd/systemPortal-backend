@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\content_mgt;
 use App\Models\department;
 use App\Models\menu_mgt;
 use App\Models\modul_mgt;
@@ -29,6 +30,10 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
+        modul_mgt::factory(2)->create();
+
+        content_mgt::factory(2)->create();
+
         menu_mgt::factory()->create([
             'menu_name' => 'Dashboard',
             'module_id' => 1,
@@ -36,12 +41,6 @@ class DatabaseSeeder extends Seeder
             'display_order' => 1,
             'menu_level' => 1,
             'is_active' => true,
-        ]);
-
-        modul_mgt::factory()->create([
-            'modul_name' => 'Administration',
-            'modul_description' => 'Admin related functionalities',
-            'category' => 'Admin',
         ]);
     }
 }

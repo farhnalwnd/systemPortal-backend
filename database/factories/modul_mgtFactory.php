@@ -21,8 +21,8 @@ class modul_mgtFactory extends Factory
             'module_description' => $this->faker->sentence(),
             'is_active' => $this->faker->boolean(),
             'category' => $this->faker->word(),
-            'created_by' => $this->faker->userName(),
-            'last_modified_by' => $this->faker->userName(),
+            'created_by' => \App\Models\User::factory(),
+            'last_modified_by' => \App\Models\User::factory(),
         ];
     }
 }
